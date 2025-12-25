@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just for you</title>
+  <link rel="stylesheet" href="D.css">
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+
+<div class="card">
+
+  <!-- Slide 1 -->
+  <div class="page active">
+    <h1>For someone special</h1>
+    <div class="heart-btn" onclick="nextPage()">❤</div>
+    <p class="hint">tap gently</p>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="page">
+    <div class="snowman">⛄</div>
+    <p class="message">
+      This Christmas,<br>
+      As the reminder of me!
+    </p>
+    <button class="open-btn" onclick="nextPage()">Open it</button>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="page">
+    <h2 class="subtitle">Just for you ❤️</h2>
+
+    <div class="notes-grid">
+      <div class="flip-note" onclick="flipFinal(this)">
+        <div class="inner">
+          <div class="front">❤️</div>
+          <div class="back"></div>
+        </div>
+      </div>
+
+      <div class="flip-note" onclick="flipFinal(this)">
+        <div class="inner">
+          <div class="front">❤️</div>
+          <div class="back"></div>
+        </div>
+      </div>
+
+      <div class="flip-note" onclick="flipFinal(this)">
+        <div class="inner">
+          <div class="front">❤️</div>
+          <div class="back"></div>
+        </div>
+      </div>
+
+      <div class="flip-note" onclick="flipFinal(this)">
+        <div class="inner">
+          <div class="front">❤️</div>
+          <div class="back"></div>
+        </div>
+      </div>
+
+      <div class="flip-note" onclick="flipFinal(this)">
+        <div class="inner">
+          <div class="front">❤️</div>
+          <div class="back"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<!-- slide 4 -->
+
+  <div class="page">
+  <h1 class="fade-in">Merry Christmas</h1>
+
+    <div class="fireworks">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+  <!-- cute floating hearts -->
+  <div class="float-hearts">❤️ 💕 ❤️</div>
+
+  <!-- book -->
+  <div class="book" onclick="openBook(this)">
+    <div class="cover">
+      <span>Open Me 📖</span>
+    </div>
+
+    <div class="pages">
+      <p>
+        This little card carries more than words —  
+        it carries warmth, smiles, and a reminder  
+        that i want you to remember me today Motu!!.
+      </p>
+
+      <p>
+        No matter where life takes us,  
+        may moments like this remind you  
+        how special you truly are. 🎄✨
+        I'll always be By your Side!!
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="E.js"></script>
+</body>
+</html>

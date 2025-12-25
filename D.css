@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #fff1f5, #f6f9ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Great Vibes', cursive;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.card {
+  width: 600px;
+  height: 420px;
+  background: #fffafa;
+  border-radius: 26px;
+  box-shadow: 0 25px 60px rgba(255,105,135,.25);
+  padding: 32px;
+  position: relative;
+}
+
+.page {
+  position: absolute;
+  inset: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+h1 { color: #ff5c8a; }
+
+.heart-btn {
+  width: 78px;
+  height: 78px;
+  background: #ff5c8a;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 2.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+
+.open-btn {
+  background: linear-gradient(135deg, #ff5c8a, #ff85a1);
+  color: white;
+  border: none;
+  padding: 14px 42px;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(255,92,138,.45);
+}
+
+.notes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.flip-note {
+  width: 72px;
+  height: 72px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.inner {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .6s;
+}
+
+.flip-note.open .inner {
+  transform: rotateY(180deg);
+}
+
+.front, .back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+}
+
+.front {
+  background: #ffe6ea;
+  font-size: 30px;
+}
+
+.back {
+  background: #ff4d6d;
+  color: #fff;
+  transform: rotateY(180deg);
+  font-size: 14px;
+}
+
+/* Increase Snowman size */
+.snowman {
+  font-size: 100px; 
+  text-align: center;
+  margin-bottom: 20px; 
+}
+
+/* Increase statement size */
+.page .message {
+  font-size: 2rem; 
+  text-align: center; 
+  line-height: 1.3; 
+}
+
+.subtitle {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Slide 4 animation */
+.fade-in {
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* floating hearts */
+.float-hearts {
+  margin: 10px 0 20px;
+  font-size: 22px;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(-8px); }
+}
+
+/* book style */
+.book {
+  width: 320px;
+  height: 200px;
+  perspective: 1200px;
+  cursor: pointer;
+  position: relative;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #ff5c8a, #ff9db5);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.4rem;
+  transform-origin: left;
+  transition: transform 1s ease;
+  z-index: 2;
+  box-shadow: 0 15px 35px rgba(255,92,138,.4);
+}
+
+.pages {
+  position: absolute;
+  inset: 0;
+  background: #eeeeee;
+  border-radius: 18px;
+  padding: 20px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 1s ease;
+  box-shadow: inset 0 0 20px rgba(255,92,138,.1);
+}
+
+/* open book */
+.book.open .cover {
+  transform: rotateY(-150deg);
+}
+
+.book.open .pages {
+  opacity: 1;
+}
